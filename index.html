@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0e17">
+<title>Mi Agenda by Rodri</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- Cabecera fija (título, fecha y navegación no se mueven al hacer scroll) -->
+  <div class="header-fixed">
+    <header class="header">
+      <div class="header-title">
+        <h1><span class="t-mi-agenda">Mi Agenda</span> <span class="t-by-rodri">By Rodri</span></h1>
+        <p class="today" id="todayLabel"></p>
+      </div>
+      <button class="btn-primary" id="btnNuevaCita">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        Nueva cita
+      </button>
+    </header>
+
+    <!-- Navegación -->
+    <nav class="tabs">
+      <div class="tab-wrapper">
+        <button class="tab active" data-tab="categorias" id="tabCategorias">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg>
+          <span id="tabCategoriasLabel">Todas</span>
+        </button>
+        <div class="dropdown" id="categoryDropdown">
+          <button class="dropdown-item active" data-cat="todas">Todas</button>
+          <button class="dropdown-item" data-cat="medico">Medico</button>
+          <button class="dropdown-item" data-cat="viaje">Viaje</button>
+          <button class="dropdown-item" data-cat="trabajo">Trabajo</button>
+          <button class="dropdown-item" data-cat="personal">Personal</button>
+          <button class="dropdown-item" data-cat="otro">Otro</button>
+        </div>
+      </div>
+      <button class="tab" data-tab="realizadas">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+        Realizadas
+      </button>
+      <button class="tab" data-tab="cumpleanos">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M4 21v-8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8M4 21h16M8 11V7m8 4V7M12 11V4m0 0c-1 0-1.5-.7-1.5-1.5S11 1 12 1s1.5.7 1.5 1.5S13 4 12 4z"/></svg>
+        Cumpleaños
+      </button>
+      <button class="tab" data-tab="configuracion">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        Configurac.
+      </button>
+    </nav>
+  </div>
+
+  <!-- Contenido (esto es lo único que se desplaza) -->
+  <main id="content"></main>
+
+</div>
+
+<!-- Modal genérico -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modalBox"></div>
+</div>
+
+<!-- Contenedor de avisos flotantes -->
+<div id="toastContainer"></div>
+
+<audio id="alertSound" preload="auto">
+  <source src="assets/alerta.wav" type="audio/wav">
+</audio>
+
+<script src="app.js"></script>
+</body>
+</html>
